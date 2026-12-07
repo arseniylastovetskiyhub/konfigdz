@@ -1,0 +1,16 @@
+*> Настройки будильника
+def hour:= 7.0
+def minute:= 30.0
+def snooze:= 5.0
+
+*> Время отключения в минутах
+def offtime:= #[hour * 60.0 + minute]
+
+*> Дни недели
+def days:= ('mon', 'tue', 'wed', 'thu', 'fri')
+
+*> Мелодия будильника
+def melody:= concat('alarm-', 'default')
+
+*> Количество повторов
+def repeats:= #[len(days)]

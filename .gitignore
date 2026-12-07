@@ -1,0 +1,26 @@
+# Служебные файлы Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Виртуальное окружение
+.venv/
+venv/
+env/
+
+# Файлы IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Сгенерированные файлы
+*.yaml
+*.yml
+*.log
+
+# Системные файлы
+.DS_Store
+Thumbs.db

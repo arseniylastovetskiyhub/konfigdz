@@ -1,0 +1,13 @@
+*> Список покупок на неделю
+def milk:= 2.0
+def bread:= 1.0
+def eggs:= 10.0
+
+*> Общая сумма товаров
+def total:= #[milk + bread + eggs]
+
+*> Список категорий
+def categories:= ('dairy', 'bakery', 'eggs')
+
+*> Заметка к списку
+def note:= concat('Buy ', 'fresh')
