@@ -6,19 +6,26 @@ import lark
 from grammar import CONFIG_GRAMMAR
 
 ZERO = 0.0
+TUPLE_LENGTH = 2
 
 
 class ConfigTransformer(lark.Transformer):
     """Преобразует дерево разбора в объекты Python."""
 
     def __init__(self):
-        """Создаёт трансформер с пустым словарём переменных."""
+        """Создаёт трансформер с пустым
+        словарём переменных."""
         super().__init__()
         self.variables = {}
 
     def resolve(self, val):
-        """Подставляет значение переменной, если нужно."""
-        if isinstance(val, tuple) and len(val) == 2 and val[0] == 'var':
+        """Подставляет значение переменной,
+        если нужно."""
+        if (
+            isinstance(val, tuple)
+            and len(val) == TUPLE_LENGTH
+            and val[0] == 'var'
+        ):
             name = val[1]
             if name in self.variables:
                 return self.variables[name]
@@ -45,15 +52,18 @@ class ConfigTransformer(lark.Transformer):
 
     def add(self, items):
         """Складывает два значения."""
-        return self.resolve(items[0]) + self.resolve(items[1])
+        return self.resolve(items[0]) \
+               + self.resolve(items[1])
 
     def sub(self, items):
         """Вычитает второе значение из первого."""
-        return self.resolve(items[0]) - self.resolve(items[1])
+        return self.resolve(items[0]) \
+               - self.resolve(items[1])
 
     def mul(self, items):
         """Перемножает два значения."""
-        return self.resolve(items[0]) * self.resolve(items[1])
+        return self.resolve(items[0]) \
+               * self.resolve(items[1])
 
     def div(self, items):
         """Делит первое значение на второе."""
@@ -81,7 +91,8 @@ class ConfigTransformer(lark.Transformer):
 
     def func_concat(self, items):
         """Склеивает две строки или два массива."""
-        return self.resolve(items[0]) + self.resolve(items[1])
+        return self.resolve(items[0]) \
+               + self.resolve(items[1])
 
     def array(self, items):
         """Создаёт список из элементов."""
@@ -97,17 +108,17 @@ class ConfigTransformer(lark.Transformer):
         name = var_tuple[1]
         return (name, self.resolve(items[1]))
 
-    def NUMBER(self, token):
+    def number(self, children):
         """Преобразует токен в число."""
-        return float(token)
+        return float(children[0])
 
-    def STRING(self, token):
+    def string(self, children):
         """Преобразует токен в строку."""
-        return str(token)[1:-1]
+        return str(children[0])[1:-1]
 
-    def NAME(self, token):
+    def name(self, children):
         """Возвращает маркер переменной."""
-        return ('var', str(token))
+        return ('var', str(children[0]))
 
 
 def parse_args():
@@ -125,7 +136,9 @@ def parse_args():
 
 def process_input(text):
     """Разбирает и преобразует входной текст."""
-    parser = lark.Lark(CONFIG_GRAMMAR, parser="lalr")
+    parser = lark.Lark(
+        CONFIG_GRAMMAR, parser="lalr"
+    )
     tree = parser.parse(text)
     transformer = ConfigTransformer()
     return transformer.transform(tree)
@@ -133,8 +146,11 @@ def process_input(text):
 
 def write_yaml(path, data):
     """Записывает данные в YAML-файл."""
-    with open(path, "w", encoding="utf-8") as f:
-        yaml.dump(data, f, allow_unicode=True)
+    with open(path, "w",
+              encoding="utf-8") as f:
+        yaml.dump(
+            data, f, allow_unicode=True
+        )
 
 
 def main():
@@ -143,8 +159,14 @@ def main():
     text = sys.stdin.read()
     try:
         result = process_input(text)
-    except (lark.exceptions.LarkError, ValueError) as err:
-        print(f"Error: {err}", file=sys.stderr)
+    except (
+        lark.exceptions.LarkError,
+        ValueError
+    ) as err:
+        print(
+            f"Error: {err}",
+            file=sys.stderr
+        )
         sys.exit(1)
     write_yaml(args.output, result)
 

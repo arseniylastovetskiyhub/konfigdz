@@ -5,7 +5,7 @@ CONFIG_GRAMMAR = r"""
     start: statement*
     statement: const_decl | expression
 
-    const_decl: "def" NAME ":=" expression
+    const_decl: "def" name ":=" expression
 
     ?expression: term
                | expression "+" term -> add
@@ -19,11 +19,11 @@ CONFIG_GRAMMAR = r"""
            | "+" primary -> pos
            | "-" primary -> neg
 
-    ?primary: NUMBER
-            | STRING
+    ?primary: number
+            | string
             | array
             | dict
-            | NAME
+            | name
             | const_expr
             | func_len
             | func_concat
@@ -35,11 +35,11 @@ CONFIG_GRAMMAR = r"""
 
     array: "(" [expression ("," expression)*] ")"
     dict: "struct" "{" [dict_pair ("," dict_pair)*] "}"
-    dict_pair: NAME "=" expression
+    dict_pair: name "=" expression
 
-    NUMBER: /[+-]?\d+\.\d+/
-    STRING: /'[^']*'/
-    NAME: /[a-zA-Z][a-zA-Z0-9]*/
+    number: /[+-]?\d+\.\d+/
+    string: /'[^']*'/
+    name: /[a-zA-Z][a-zA-Z0-9]*/
 
     COMMENT: /\*>.*/
     %ignore COMMENT
